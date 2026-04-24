@@ -1,0 +1,139 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/Robojini/Tuturial_UI_Library/main/UI_Template_1"))()
+
+local Window = Library.CreateLib("СКРИПТ РАДИ МОЕГО ЛЮБИМОГО ДРУГА МАРКА В ЧЕСТЬ ДР", "RJTheme7")
+
+local Tab = Window:NewTab("С 11 ЛЕТИЕМ ДРУГ")
+
+local Section = Tab:NewSection("С ДР ДРУН")
+
+Section:NewButton("Призыв ПОКОЙО", "В честь твоего др к тебе придет покойо", function()
+-- Поместить в LocalScript (StarterPlayerScripts)
+
+
+local Players = game:GetService("Players")
+local SoundService = game:GetService("SoundService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+
+-- 1. Воспроизведение музыки
+local music = Instance.new("Sound")
+music.SoundId = "rbxassetid://140009716850576"
+music.Parent = SoundService
+music.Volume = 0.7
+music.Looped = true
+music:Play()
+
+-- 2. Мигание экрана чёрно‑белым
+local flashGui = Instance.new("ScreenGui")
+flashGui.Name = "ScreenFlash"
+flashGui.ResetOnSpawn = false
+flashGui.Parent = playerGui
+
+
+local flashFrame = Instance.new("Frame")
+flashFrame.Size = UDim2.new(1, 0, 1, 0)
+flashFrame.Position = UDim2.new(0, 0, 0, 0)
+-- Изначально прозрачный, чтобы не блокировать интерфейс
+flashFrame.BackgroundTransparency = 1
+flashFrame.Parent = flashGui
+
+
+-- Бесконечный цикл мигания
+spawn(function()
+    while true do
+        -- Чёрный экран
+        flashFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+        flashFrame.BackgroundTransparency = 0
+        wait(0.1)
+
+        -- Белый экран
+        flashFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+        flashFrame.BackgroundTransparency = 0
+        wait(0.1)
+    end
+end)
+
+-- 3. Функция для создания полноэкранного окна с текстом про Марка
+local function createFullscreenMessage()
+    local screenGui = Instance.new("ScreenGui")
+    screenGui.Name = "FullscreenMessage"
+    screenGui.ResetOnSpawn = false
+    screenGui.Parent = playerGui
+
+    local mainFrame = Instance.new("Frame")
+    mainFrame.Size = UDim2.new(1, 0, 1, 0)
+    mainFrame.Position = UDim2.new(0, 0, 0, 0)
+    mainFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    mainFrame.BackgroundTransparency = 0.3
+    mainFrame.Parent = screenGui
+
+    local textLabel = Instance.new("TextLabel")
+    textLabel.Size = UDim2.new(0.5, 0, 0.2, 0)
+    textLabel.Position = UDim2.new(0.25, 0, 0.4, 0)
+    textLabel.Text = "У МАРКА ЖИРНЫЙ ОТЕЦ А ТАКЖЕ СЕМЕЙСТВО ПУЗОТРЯСОВ"
+    textLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    textLabel.BackgroundTransparency = 1
+    textLabel.TextScaled = true
+    textLabel.Font = Enum.Font.GothamBold
+    textLabel.Parent = mainFrame
+
+    -- Удаляем GUI через 2 секунды
+    delay(2, function()
+        screenGui:Destroy()
+    end)
+end
+
+-- 4. Функция для создания одной надписи «printed» в случайном месте
+local function createRandomPrinted()
+    local screenGui = Instance.new("ScreenGui")
+    screenGui.Name = "RandomPrinted_" .. tick()
+    screenGui.ResetOnSpawn = false
+    screenGui.Parent = playerGui
+
+    local textLabel = Instance.new("TextLabel")
+    textLabel.Size = UDim2.new(0.2, 0, 0.1, 0)
+    textLabel.Position = UDim2.new(
+        math.random() * 0.8, 0,
+        math.random() * 0.8, 0
+    )
+    textLabel.Text = "У МАРКА УМЕРЛА МАМА У НИХ БЫЛ УГОВОР"
+    textLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    textLabel.BackgroundTransparency = 1
+    textLabel.TextScaled = true
+    textLabel.Font = Enum.Font.GothamBold
+    textLabel.Parent = screenGui
+
+    -- Удаляем надпись через 1 секунду
+    delay(1, function()
+        screenGui:Destroy()
+    end)
+end
+
+-- 5. Функция для создания 1000 случайных надписей
+local function createThreeRandomPrinted()
+    for i = 1, 1000 do
+        createRandomPrinted()
+        wait(0.001)
+    end
+end
+
+-- 6. Запуск всех процессов параллельно
+-- Полноэкранное окно каждые 3 секунды
+spawn(function()
+    while true do
+        createFullscreenMessage()
+        wait(3)
+    end
+end)
+
+-- Случайные надписи каждые 0.1 секунды
+spawn(function()
+    while true do
+        createThreeRandomPrinted()
+        wait(0.1)
+    end
+end)
+
+end)
