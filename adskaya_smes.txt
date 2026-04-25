@@ -1,10 +1,10 @@
 local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/Robojini/Tuturial_UI_Library/main/UI_Template_1"))()
 
-local Window = Library.CreateLib("СКРИПТ РАДИ МОЕГО ЛЮБИМОГО ДРУГА МАРКА В ЧЕСТЬ ДР", "RJTheme7")
+local Window = Library.CreateLib("Скрипт для адской смеси", "RJTheme7")
 
-local Tab = Window:NewTab("С 11 ЛЕТИЕМ ДРУГ")
+local Tab = Window:NewTab("это 67 способ")
 
-local Section = Tab:NewSection("С ДР ДРУН")
+local Section = Tab:NewSection("С ДР адская смесь")
 
 Section:NewButton("Призыв ПОКОЙО", "В честь твоего др к тебе придет покойо", function()
 -- Поместить в LocalScript (StarterPlayerScripts)
